@@ -1,0 +1,60 @@
+{
+  "name": "secret-diary",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run electron:compile && tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "electron:compile": "node scripts/compile-electron.cjs",
+    "electron:run": "cross-env NODE_ENV=development electron .",
+    "electron:dev": "npm run electron:compile && concurrently -k -p \"[{name}]\" -n \"Vite,Elec\" -c \"cyan,magenta\" \"npm run dev\" \"wait-on http://localhost:5173 && npm run electron:run\"",
+    "dist": "npm run build && npx electron-packager . \"로컬 AI 일기장\" --platform=win32 --arch=x64 --out=dist-release --overwrite && powershell -Command \"Compress-Archive -Path 'dist-release/로컬 AI 일기장-win32-x64/*' -DestinationPath 'dist-release/로컬_AI_일기장.zip' -Force\""
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.21.0",
+    "lucide-react": "^0.475.0",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.2",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.2",
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3",
+    "electron": "^34.0.0",
+    "electron-builder": "^25.1.8",
+    "electron-packager": "^17.1.2",
+    "oxlint": "^1.69.0",
+    "typescript": "~6.0.2",
+    "vite": "^8.1.0",
+    "wait-on": "^8.0.2"
+  },
+  "build": {
+    "appId": "com.local.ai.diary",
+    "productName": "로컬 AI 일기장",
+    "directories": {
+      "output": "dist-release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    }
+  }
+}
